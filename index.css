@@ -1,0 +1,343 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Montserrat */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('https://resource-static.bj.bcebos.com/fonts/Montserrat-VariableFont_wght.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* ── Design System: Premium Minimal Clinical ── */
+
+@layer base {
+  :root {
+    --radius: 0.375rem;
+
+    /* ── LIGHT MODE — pure white minimal ── */
+    --background: 0 0% 100%;
+    --foreground: 220 13% 13%;          /* #111827 — dark gray, not pure black */
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 13%;
+
+    /* Primary — refined indigo-blue signal color */
+    --primary: 221 83% 53%;             /* #2563EB */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary */
+    --secondary: 220 14% 96%;           /* #F8F9FB */
+    --secondary-foreground: 220 13% 13%;
+
+    /* Muted */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 42%;     /* #6B7280 */
+
+    /* Accent */
+    --accent: 220 14% 94%;
+    --accent-foreground: 220 13% 13%;
+
+    /* Destructive */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border & Input */
+    --border: 220 13% 91%;              /* #E5E7EB — 1px subtle */
+    --input: 220 13% 91%;
+    --ring: 221 83% 53%;
+
+    /* Clinical signal tokens */
+    --signal: 221 83% 53%;             /* brand blue */
+    --signal-subtle: 221 83% 96%;
+
+    /* Clinical status */
+    --status-normal: 142 71% 35%;       /* emerald */
+    --status-normal-bg: 142 71% 96%;
+    --status-moderate: 32 95% 44%;      /* amber */
+    --status-moderate-bg: 32 95% 96%;
+    --status-severe: 21 90% 48%;        /* orange */
+    --status-severe-bg: 21 90% 96%;
+    --status-critical: 0 72% 51%;       /* red */
+    --status-critical-bg: 0 72% 97%;
+
+    /* Neon aliases — kept for backward compat (light: very subtle) */
+    --neon-cyan: 221 83% 53%;
+    --neon-blue: 221 83% 53%;
+    --glow-cyan: none;
+    --glow-blue: none;
+
+    /* Glassmorphism — light: clean white panel */
+    --glass-bg: rgba(255,255,255,0.92);
+    --glass-border: rgba(220,220,228,0.7);
+    --glass-blur: blur(16px);
+
+    /* Charts */
+    --chart-1: 221 83% 53%;
+    --chart-2: 142 71% 35%;
+    --chart-3: 32 95% 44%;
+    --chart-4: 21 90% 48%;
+    --chart-5: 0 72% 51%;
+
+    /* Sidebar — same white surface */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 13% 13%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 220 13% 13%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 221 83% 53%;
+  }
+
+  .dark {
+    /* ── DARK MODE — deep charcoal minimal ── */
+    --background: 224 16% 10%;          /* #15171f */
+    --foreground: 220 14% 90%;          /* #E1E4ED */
+    --card: 224 16% 13%;                /* #1b1e28 */
+    --card-foreground: 220 14% 90%;
+    --popover: 224 16% 14%;
+    --popover-foreground: 220 14% 90%;
+
+    /* Primary — same refined blue, consistent across modes */
+    --primary: 217 91% 60%;             /* #3B82F6 slightly brighter for dark */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary */
+    --secondary: 224 16% 17%;
+    --secondary-foreground: 220 14% 82%;
+
+    /* Muted */
+    --muted: 224 16% 17%;
+    --muted-foreground: 220 10% 52%;
+
+    /* Accent */
+    --accent: 224 16% 20%;
+    --accent-foreground: 220 14% 90%;
+
+    /* Destructive */
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border & Input */
+    --border: 224 16% 22%;              /* fine hairline separator */
+    --input: 224 16% 19%;
+    --ring: 217 91% 60%;
+
+    /* Clinical signal */
+    --signal: 217 91% 60%;
+    --signal-subtle: 217 91% 14%;
+
+    /* Clinical status — clean, not neon */
+    --status-normal: 142 69% 48%;
+    --status-normal-bg: 142 69% 9%;
+    --status-moderate: 32 95% 52%;
+    --status-moderate-bg: 32 95% 9%;
+    --status-severe: 21 90% 55%;
+    --status-severe-bg: 21 90% 9%;
+    --status-critical: 0 72% 60%;
+    --status-critical-bg: 0 72% 9%;
+
+    /* Neon aliases */
+    --neon-cyan: 217 91% 60%;
+    --neon-blue: 217 91% 60%;
+    --glow-cyan: 0 0 0 1px hsl(217 91% 60% / 0.12);
+    --glow-blue: 0 0 0 1px hsl(217 91% 60% / 0.12);
+
+    /* Glassmorphism — dark */
+    --glass-bg: rgba(27,30,40,0.88);
+    --glass-border: rgba(220,220,228,0.08);
+    --glass-blur: blur(16px);
+
+    /* Charts */
+    --chart-1: 217 91% 60%;
+    --chart-2: 142 69% 48%;
+    --chart-3: 32 95% 52%;
+    --chart-4: 21 90% 55%;
+    --chart-5: 0 72% 60%;
+
+    /* Sidebar */
+    --sidebar-background: 224 16% 10%;
+    --sidebar-foreground: 220 14% 86%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 224 16% 17%;
+    --sidebar-accent-foreground: 220 14% 86%;
+    --sidebar-border: 224 16% 22%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  /* Clinical numeric values — Montserrat tabular */
+  .clinical-value {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  /* Scrollbar */
+  * { scrollbar-width: thin; scrollbar-color: hsl(var(--border)) transparent; }
+  *::-webkit-scrollbar { width: 6px; height: 6px; background: transparent; }
+  *::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+}
+
+/* ── Utility classes ── */
+@layer utilities {
+  /* Status badges */
+  .status-normal    { color: hsl(var(--status-normal)); background-color: hsl(var(--status-normal-bg)); border-color: hsl(var(--status-normal) / 0.25); }
+  .status-moderate  { color: hsl(var(--status-moderate)); background-color: hsl(var(--status-moderate-bg)); border-color: hsl(var(--status-moderate) / 0.25); }
+  .status-severe    { color: hsl(var(--status-severe)); background-color: hsl(var(--status-severe-bg)); border-color: hsl(var(--status-severe) / 0.25); }
+  .status-critical  { color: hsl(var(--status-critical)); background-color: hsl(var(--status-critical-bg)); border-color: hsl(var(--status-critical) / 0.25); }
+
+  /* Glass panels */
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+  }
+  .glass-toolbar {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 0.5rem;
+  }
+
+  /* Legacy neon aliases — map to primary in minimal theme */
+  .neon-cyan    { box-shadow: var(--glow-cyan); }
+  .neon-blue    { box-shadow: var(--glow-blue); }
+  .text-neon-cyan { color: hsl(var(--primary)); }
+  .text-neon-blue { color: hsl(var(--primary)); }
+  .border-neon-cyan { border-color: hsl(var(--primary) / 0.35); }
+
+  /* Hover lift — minimal, no neon */
+  .neon-hover {
+    transition: box-shadow 200ms ease, border-color 200ms ease;
+  }
+  .neon-hover:hover {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.3);
+  }
+
+  /* Card interactive — pure border fade */
+  .card-interactive { @apply transition-all duration-150 cursor-pointer; }
+  .card-interactive:hover { @apply border-primary/30; }
+
+  /* Critical pulse */
+  .pulse-critical { animation: pulse-critical 1.8s ease-in-out infinite; }
+
+  /* Critical banner */
+  .banner-critical {
+    border-left: 2px solid hsl(var(--status-critical));
+    background-color: hsl(var(--status-critical-bg));
+  }
+
+  /* Viewer */
+  .viewer-3d {
+    background: hsl(var(--background));
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  /* Scan thumbnail */
+  .scan-thumb {
+    border: 1px solid hsl(var(--border));
+    transition: border-color 150ms;
+  }
+  .scan-thumb:hover { border-color: hsl(var(--primary) / 0.5); }
+
+  /* Section label */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Divider line */
+  .divider { height: 1px; background: hsl(var(--border)); }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--foreground)) 0%, hsl(var(--primary)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* ── Animations ── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fade-in 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+
+@keyframes fade-in-fast {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-fade-in-fast { animation: fade-in-fast 0.25s ease-out both; }
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up { animation: slide-up 0.5s cubic-bezier(0.16,1,0.3,1) both; }
+
+@keyframes scanner-sweep {
+  0%   { top: 0%; opacity: 0.8; }
+  100% { top: 100%; opacity: 0.4; }
+}
+.scanner-sweep {
+  position: absolute;
+  left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.5), transparent);
+  animation: scanner-sweep 1.8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes prob-fill {
+  from { width: 0%; }
+  to   { width: var(--prob-width, 0%); }
+}
+.prob-bar { animation: prob-fill 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+
+@keyframes pulse-critical {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+/* Recharts */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line { stroke: hsl(var(--border)); }
+.recharts-text { fill: hsl(var(--muted-foreground)); font-size: 11px; font-family: 'Montserrat', sans-serif; }
+
+/* Zebra table */
+.table-clinical tbody tr:nth-child(odd)  { background-color: hsl(220 14% 98%); }
+.dark .table-clinical tbody tr:nth-child(odd) { background-color: hsl(224 16% 14%); }
